@@ -8,8 +8,10 @@ config :queue_of_matchmaking, QueueOfMatchmaking.Endpoint,
 
 config :queue_of_matchmaking,
   match_check_interval_ms: 5_000,
+  cross_partition_check_interval_ms: 10_000,
   max_matched_history: 100,
   genserver_timeout: 10_000,
+  partition_size: 1000,
   expansion_tiers: [
     {5, 20},
     {10, 50},

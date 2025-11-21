@@ -11,10 +11,16 @@ defmodule QueueOfMatchmaking.Application do
     children = [
       # Start PubSub for Absinthe subscriptions
       {Phoenix.PubSub, name: QueueOfMatchmaking.PubSub},
+      # Start Registry for partition tracking
+      {Registry, keys: :unique, name: QueueOfMatchmaking.PartitionRegistry},
       # Start the Phoenix endpoint (includes HTTP server and WebSocket)
       QueueOfMatchmaking.Endpoint,
-      # Start the Queue Manager
+      # Start the Partition Supervisor (manages rank-based partitions)
+      QueueOfMatchmaking.PartitionSupervisor,
+      # Start the Queue Manager (routes requests to partitions)
       QueueOfMatchmaking.QueueManager,
+      # Start the Cross-Partition Coordinator (handles boundary matches)
+      QueueOfMatchmaking.CrossPartitionCoordinator,
       # Start Absinthe subscription supervisor
       {Absinthe.Subscription, QueueOfMatchmaking.Endpoint}
     ]
